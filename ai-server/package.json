@@ -1,0 +1,58 @@
+{
+  "name": "@wawjs/ai-server",
+  "version": "0.1.0",
+  "description": "Installs AI ITKP agents on an Ubuntu server over SSH: npm package, systemd units per instance and nginx upstreams behind one server key.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ai-server": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "nginx",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IT-Kamianets/ai-constructor-server.git",
+    "directory": "ai-server"
+  },
+  "homepage": "https://ai.itkamianets.com/constructors/server",
+  "bugs": {
+    "url": "https://github.com/IT-Kamianets/ai-constructor-server/issues"
+  },
+  "keywords": [
+    "agent",
+    "ai",
+    "server",
+    "systemd",
+    "nginx",
+    "itkamianets",
+    "ai-itkp"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  }
+}

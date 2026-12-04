@@ -1,0 +1,133 @@
+<header
+	class="relative z-50 border-b border-[var(--c-border)] bg-[var(--c-bg-secondary)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--c-bg-secondary)]/80"
+>
+	<div
+		class="mx-auto flex min-h-16 w-full max-w-[var(--container)] items-center justify-between overflow-visible px-4 py-3 sm:px-6"
+	>
+		<div class="flex min-w-0 items-center gap-4">
+			<a
+				aria-label="Agents"
+				class="theme-focus inline-flex shrink-0 items-center gap-3 rounded-md"
+				routerLink="/agents"
+			>
+				<img class="h-9 w-auto" alt="" ngSrc="logo.png" width="36" height="36" priority />
+				<span
+					class="hidden text-sm font-semibold tracking-[0.16em] text-[var(--c-text-strong)] sm:inline"
+				>
+					{{ company.name }}
+				</span>
+			</a>
+
+			@if (signedIn()) {
+				<nav aria-label="Main navigation" class="flex min-w-0 items-center gap-1">
+					<a
+						class="topbar-link theme-interactive theme-focus"
+						routerLink="/agents"
+						routerLinkActive="topbar-link--active"
+						ariaCurrentWhenActive="page"
+						translate
+						>Agents</a
+					>
+				</nav>
+			}
+		</div>
+
+		<div class="flex items-center gap-2">
+			<div
+				#languageMenuRoot
+				class="relative flex items-center gap-1 rounded-full border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-1 shadow-[var(--shadow-sm)]"
+			>
+				<button
+					class="theme-interactive theme-focus inline-flex h-9 items-center gap-2 rounded-full px-3 text-sm font-medium text-[var(--c-text)] hover:bg-[var(--c-bg-tertiary)]"
+					[attr.aria-label]="languageCycleLabel()"
+					(click)="nextLanguage()"
+					type="button"
+				>
+					<img
+						class="h-5 w-7 rounded-[4px] border border-black/10 object-cover"
+						[alt]="currentLanguage().nativeName"
+						[ngSrc]="currentLanguage().flagSrc"
+						width="28"
+						height="20"
+						priority
+					/>
+				</button>
+
+				<button
+					#languageMenuToggle
+					class="theme-interactive theme-focus inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--c-text-strong)] hover:bg-[var(--c-bg-tertiary)]"
+					[attr.aria-controls]="languageMenuOpen() ? 'topbar-language-menu' : null"
+					[attr.aria-expanded]="languageMenuOpen()"
+					[attr.aria-label]="languageMenuLabel()"
+					(click)="toggleLanguageMenu()"
+					type="button"
+				>
+					<span class="material-symbols-outlined text-[20px]" aria-hidden="true">
+						arrow_drop_down
+					</span>
+				</button>
+
+				@if (languageMenuOpen()) {
+					<div
+						id="topbar-language-menu"
+						class="absolute right-0 top-[calc(100%+0.5rem)] z-50 min-w-48 overflow-hidden rounded-2xl border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-1 shadow-[var(--shadow-md)]"
+					>
+						@for (language of languages(); track language.code) {
+							<button
+								class="theme-interactive theme-focus flex w-full items-center gap-3 rounded-[calc(var(--radius-btn)-0.25rem)] px-3 py-2 text-left text-sm text-[var(--c-text)] hover:bg-[var(--c-bg-tertiary)]"
+								[attr.aria-current]="
+									language.code === activeLanguage() ? 'true' : null
+								"
+								(click)="setLanguage(language)"
+								type="button"
+							>
+								<img
+									class="h-5 w-7 rounded-[4px] border border-black/10 object-cover"
+									[alt]="language.nativeName"
+									[ngSrc]="language.flagSrc"
+									width="28"
+									height="20"
+								/>
+								<span>{{ language.nativeName }}</span>
+							</button>
+						}
+					</div>
+				}
+			</div>
+
+			<button
+				class="theme-interactive theme-focus inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--c-border)] bg-[var(--c-bg-primary)] text-[var(--c-text-strong)] hover:bg-[var(--c-bg-tertiary)]"
+				[attr.aria-label]="toggleLabel()"
+				(click)="toggleMode()"
+				type="button"
+			>
+				<!-- Both icons are rendered; the stylesheet shows the one for <html data-mode>, which the inline
+				     script in index.html sets before first paint, so the prerendered icon is never wrong. -->
+				<span
+					class="topbar-mode-icon topbar-mode-icon--light material-symbols-outlined text-[22px]"
+					aria-hidden="true"
+				>
+					dark_mode
+				</span>
+				<span
+					class="topbar-mode-icon topbar-mode-icon--dark material-symbols-outlined text-[22px]"
+					aria-hidden="true"
+				>
+					light_mode
+				</span>
+			</button>
+
+			@if (signedIn()) {
+				<button
+					class="theme-interactive theme-focus inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--c-border)] bg-[var(--c-bg-primary)] text-[var(--c-text-strong)] hover:bg-[var(--c-bg-tertiary)]"
+					[attr.aria-label]="signOutLabel()"
+					[title]="signOutLabel()"
+					(click)="signOut()"
+					type="button"
+				>
+					<span class="material-symbols-outlined text-[22px]" aria-hidden="true">logout</span>
+				</button>
+			}
+		</div>
+	</div>
+</header>

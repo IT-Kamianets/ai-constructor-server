@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uk" data-startup="always">
+	<head>
+		<meta charset="utf-8" />
+		<title>Agent Server</title>
+		<base href="/" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			try {
+				const storedMode = localStorage.getItem('theme.mode');
+				const preferredMode =
+					storedMode === 'dark' || storedMode === 'light' ? storedMode : 'light';
+				localStorage.setItem('theme.mode', preferredMode);
+				document.documentElement.setAttribute('data-mode', preferredMode);
+			} catch {}
+		</script>
+
+		<meta
+			name="description"
+			content="The agents on this server: their projects, sessions and chat, with tool calls and approvals."
+		/>
+		<!-- An app behind a sign-in: nothing here for search engines. -->
+		<meta name="robots" content="noindex, nofollow" />
+		<!-- Light --c-bg-primary (the page background); the app updates it to the active mode. -->
+		<meta name="theme-color" content="#f3f4f7" />
+		<link rel="icon" type="image/png" href="favicon.png" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<!-- Startup screen (ngx-ui provideStartup): shown on every start until the first page renders. -->
+		<script>
+			(function () {
+				var root = document.documentElement;
+				root.classList.add('wstartup-pending');
+				// Safety net in case the app bundle never starts.
+				setTimeout(function () {
+					root.classList.remove('wstartup-pending');
+				}, 15000);
+			})();
+		</script>
+	</head>
+	<body>
+		<div id="wstartup" class="wstartup" role="status" aria-live="polite">
+			<div class="wstartup__content">
+				<img class="wstartup__logo" src="logo.png" alt="" width="64" height="64" />
+				<svg class="wstartup__spinner" viewBox="0 0 50 50" aria-hidden="true">
+					<circle
+						class="wstartup__track"
+						cx="25"
+						cy="25"
+						r="20"
+						fill="none"
+						stroke-width="4"
+					></circle>
+					<circle
+						class="wstartup__arc"
+						cx="25"
+						cy="25"
+						r="20"
+						fill="none"
+						stroke-width="4"
+					></circle>
+				</svg>
+				<span class="wstartup__label">Loading</span>
+			</div>
+		</div>
+		<app-root></app-root>
+	</body>
+</html>

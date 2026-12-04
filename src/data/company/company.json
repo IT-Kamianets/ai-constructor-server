@@ -1,0 +1,12 @@
+{
+	"_id": "",
+	"name": "Agent Server",
+	"title": "Agent Server",
+	"description": "The agents on this server: their projects, sessions and chat, with tool calls and approvals.",
+	"image": "/logo.png",
+	"siteUrl": "http://localhost:4200",
+	"locale": "uk_UA",
+	"defaultSeo": {
+		"robots": "noindex, nofollow"
+	}
+}

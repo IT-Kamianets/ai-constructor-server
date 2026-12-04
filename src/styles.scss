@@ -1,0 +1,192 @@
+@use 'tailwindcss';
+@use './styles/theme';
+
+html,
+body {
+	background: var(--c-bg-primary);
+	color: var(--c-text);
+	font-family: var(--ff-base);
+	font-size: var(--fs);
+	letter-spacing: var(--letter-spacing);
+}
+
+body {
+	min-height: 100vh;
+	margin: 0;
+}
+
+.theme-interactive {
+	transition-duration: var(--motion-fast);
+	transition-property: background-color, border-color, box-shadow, color, opacity, transform;
+	transition-timing-function: var(--easing);
+}
+
+.theme-focus {
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--focus-ring);
+	}
+}
+
+/* Keep icon ligatures available locally and reserve their width while the font loads. */
+@font-face {
+	font-family: 'Material Symbols Outlined';
+	font-style: normal;
+	font-weight: 400;
+	font-display: block;
+	src: url('/fonts/material-symbols-outlined.woff2') format('woff2');
+}
+
+/* @wawjs/ngx-ui renders its icons (buttons, avatars, alerts) with the "Material Icons" family; serve
+   it from the same local file, whose ligatures cover the names those components use. */
+@font-face {
+	font-family: 'Material Icons';
+	font-style: normal;
+	font-weight: 400;
+	font-display: block;
+	src: url('/fonts/material-symbols-outlined.woff2') format('woff2');
+}
+
+.material-icons {
+	font-family: 'Material Icons';
+	font-weight: 400;
+	font-style: normal;
+	line-height: 1;
+	letter-spacing: normal;
+	text-transform: none;
+	white-space: nowrap;
+	direction: ltr;
+	font-feature-settings: 'liga';
+	-webkit-font-smoothing: antialiased;
+}
+
+.material-symbols-outlined {
+	display: inline-block;
+	flex-shrink: 0;
+	width: 1em;
+	overflow: hidden;
+	font-family: 'Material Symbols Outlined';
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.25;
+	letter-spacing: normal;
+	text-transform: none;
+	white-space: nowrap;
+	word-wrap: normal;
+	direction: ltr;
+	font-feature-settings: 'liga';
+	-webkit-font-smoothing: antialiased;
+}
+
+/* App pieces shared by the pages. Colors come from the theme tokens in styles/_theme.scss. */
+.skip-link {
+	position: absolute;
+	top: -100px;
+	left: 1rem;
+	z-index: 100;
+	padding: 0.5rem 1rem;
+	border-radius: var(--radius-btn);
+	background: var(--c-primary);
+	color: var(--c-on-primary);
+
+	&:focus {
+		top: 0.5rem;
+	}
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.875em;
+	letter-spacing: 0;
+}
+
+.app-page {
+	width: 100%;
+	max-width: var(--container);
+	margin: 0 auto;
+	padding: 2rem 1rem 3rem;
+
+	@media (min-width: 640px) {
+		padding-inline: 1.5rem;
+	}
+}
+
+.app-card {
+	border: 1px solid var(--c-border);
+	border-radius: calc(var(--radius-card) * 1.4);
+	background: var(--c-bg-secondary);
+	box-shadow: var(--shadow-sm);
+}
+
+.app-alert {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--c-danger-border);
+	border-radius: var(--radius);
+	background: var(--c-danger-surface);
+	color: var(--c-danger-text);
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+.app-hint {
+	font-size: 0.8125rem;
+	line-height: 1.6;
+	color: var(--c-text-muted);
+}
+
+.app-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.125rem 0.5rem;
+	border: 1px solid var(--c-border);
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 500;
+	white-space: nowrap;
+	color: var(--c-text);
+}
+
+.app-badge--warning {
+	border-color: var(--c-warning-border);
+	background: var(--c-warning-surface);
+	color: var(--c-warning-text);
+}
+
+.app-badge--success {
+	border-color: var(--c-success-border);
+	background: var(--c-success-surface);
+	color: var(--c-success-text);
+}
+
+.app-badge--danger {
+	border-color: var(--c-danger-border);
+	background: var(--c-danger-surface);
+	color: var(--c-danger-text);
+}
+
+.link-btn {
+	padding: 0;
+	font: inherit;
+	color: var(--c-text-strong);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}

@@ -1,0 +1,59 @@
+name: deploy
+
+# Builds the web app and copies it with the nginx snippet to the server over SSH, then reloads nginx.
+# Needs the repository secrets SSH_HOST, SSH_USER (the "deploy" user setup.sh makes) and SSH_PRIVATE_KEY,
+# and optionally SSH_PORT and DEPLOY_PATH (default /var/www/ai-server). Without SSH_HOST it only builds.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH || '/var/www/ai-server' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - name: No server yet
+        if: env.SSH_HOST == ''
+        run: echo "Add the SSH_HOST, SSH_USER and SSH_PRIVATE_KEY secrets to deploy. Built only."
+
+      - name: SSH key
+        if: env.SSH_HOST != ''
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Copy the web app and the nginx snippet
+        if: env.SSH_HOST != ''
+        run: |
+          SSH="ssh -i ~/.ssh/deploy_key -p $SSH_PORT"
+          rsync -az --delete -e "$SSH" dist/app/browser/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/browser/"
+          rsync -az --delete -e "$SSH" dist/app/nginx/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/nginx/"
+
+      - name: Check and reload nginx
+        if: env.SSH_HOST != ''
+        run: ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'sudo nginx -t && sudo systemctl reload nginx'
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

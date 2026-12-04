@@ -1,0 +1,17 @@
+{
+	"schemaVersion": 1,
+	"agents": [
+		{
+			"name": "waw-code",
+			"title": "wawCode",
+			"description": "In development: the waw-code --serve on this computer (dev/proxy.conf.json).",
+			"package": "@wawjs/waw-code",
+			"version": "dev",
+			"ports": [53012],
+			"envPrefix": "WAW_CODE",
+			"env": ["ANTHROPIC_API_KEY"],
+			"addedAt": "2026-12-04T00:00:00.000Z",
+			"updatedAt": "2026-12-04T00:00:00.000Z"
+		}
+	]
+}

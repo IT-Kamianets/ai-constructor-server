@@ -1,0 +1,7 @@
+{
+	"/ai/agents/waw-code": {
+		"target": "http://127.0.0.1:53012",
+		"pathRewrite": { "^/ai/agents/waw-code": "" },
+		"changeOrigin": true
+	}
+}

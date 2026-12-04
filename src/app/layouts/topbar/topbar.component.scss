@@ -1,0 +1,43 @@
+:host {
+	display: block;
+	position: relative;
+	z-index: 50;
+	overflow: visible;
+}
+
+/* The mode icon follows <html data-mode> (set before first paint), not the hydrated signal. */
+.topbar-mode-icon--dark {
+	display: none;
+}
+
+:host-context(html[data-mode='dark']) {
+	.topbar-mode-icon--light {
+		display: none;
+	}
+
+	.topbar-mode-icon--dark {
+		display: inline-block;
+	}
+}
+
+.topbar-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0 0.75rem;
+	border-radius: var(--radius-btn);
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--c-text);
+
+	&:hover {
+		background: var(--c-bg-tertiary);
+		color: var(--c-text-strong);
+	}
+}
+
+.topbar-link--active {
+	color: var(--c-text-strong);
+	background: var(--c-bg-tertiary);
+}
+
