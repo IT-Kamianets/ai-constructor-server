@@ -129,12 +129,14 @@ if [ "$FIREWALL" = 1 ]; then
 	ufw status | sed -n '1,8p'
 fi
 
+SITE_URL="http://${DOMAIN:-<this server>}"
 if [ -n "$DOMAIN" ] && [ -n "$EMAIL" ]; then
 	step "HTTPS certificate for ${DOMAIN}"
 	if certbot --nginx -d "$DOMAIN" -m "$EMAIL" --agree-tos --non-interactive --redirect; then
+		SITE_URL="https://${DOMAIN}"
 		echo "Certificates renew on their own (certbot.timer)."
 	else
-		echo "certbot failed: point ${DOMAIN} at this server, then run this script again." >&2
+		echo "certbot failed (its message is above): check that ${DOMAIN} points at this server, that ports 80 and 443 are open and that the email is real, then run this script again." >&2
 	fi
 fi
 
@@ -143,7 +145,7 @@ cat <<DONE
 Next:
   1. Add agents:          sudo ai-server add waw-code
   2. Give them a model:   sudo ai-server env waw-code ANTHROPIC_API_KEY=...
-  3. Open the site:       ${DOMAIN:+https://${DOMAIN}}${DOMAIN:-http://<this server>}
+  3. Open the site:       ${SITE_URL}
      and sign in with:    sudo ai-server key
   4. Deploys: add the GitHub secrets SSH_HOST, SSH_USER (deploy) and SSH_PRIVATE_KEY to the web app repository.
 DONE
