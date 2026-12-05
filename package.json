@@ -18,14 +18,14 @@
 		"test": "vitest run && npm --prefix ai-server test"
 	},
 	"dependencies": {
-		"@angular/common": "22.3.0",
-		"@angular/compiler": "22.3.0",
-		"@angular/core": "22.3.0",
-		"@angular/forms": "22.3.0",
-		"@angular/platform-browser": "22.3.0",
-		"@angular/router": "22.3.0",
-		"@wawjs/ai-client": "^0.1.0",
-		"@wawjs/ai-ngx": "^0.1.0",
+		"@angular/common": "22.3.2",
+		"@angular/compiler": "22.3.2",
+		"@angular/core": "22.3.2",
+		"@angular/forms": "22.3.2",
+		"@angular/platform-browser": "22.3.2",
+		"@angular/router": "22.3.2",
+		"@wawjs/ai-client": "^0.1.1",
+		"@wawjs/ai-ngx": "^0.1.1",
 		"@wawjs/ngx-core": "22.0.17",
 		"@wawjs/ngx-default": "22.0.5",
 		"@wawjs/ngx-translate": "22.0.17",
@@ -36,14 +36,14 @@
 	"devDependencies": {
 		"@angular/build": "22.3.0",
 		"@angular/cli": "22.3.0",
-		"@angular/compiler-cli": "22.3.0",
+		"@angular/compiler-cli": "22.3.2",
 		"@tailwindcss/postcss": "4.3.5",
-		"@types/node": "24.19.2",
-		"postcss": "8.5.33",
-		"prettier": "3.10.1",
+		"@types/node": "24.19.4",
+		"postcss": "8.5.34",
+		"prettier": "3.10.2",
 		"tailwindcss": "4.3.5",
 		"typescript": "6.0.3",
-		"vitest": "5.1.1"
+		"vitest": "5.1.2"
 	},
 	"overrides": {
 		"esbuild": "0.28.2"
